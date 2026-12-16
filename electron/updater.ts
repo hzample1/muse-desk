@@ -3,8 +3,8 @@ import { autoUpdater } from 'electron-updater';
 import type { ResolvedLanguage, UpdateState } from '../src/types';
 import { tr } from './i18n';
 
-const RELEASES_API = 'https://api.github.com/repos/Uki1206/muse-desk/releases/latest';
-const RELEASES_PAGE = 'https://github.com/Uki1206/muse-desk/releases/latest';
+const RELEASES_API = 'https://api.github.com/repos/hzample1/muse-desk/releases/latest';
+const RELEASES_PAGE = 'https://github.com/hzample1/muse-desk/releases/latest';
 
 function parseSemver(ver: string): [number, number, number] {
   const clean = ver.trim().replace(/^v/i, '').split('-')[0] ?? '0.0.0';
@@ -108,7 +108,7 @@ export class UpdateService {
         status: 'available',
         latestVersion: info.version,
         releaseNotes: formatReleaseNotes(info.releaseNotes),
-        releaseUrl: `https://github.com/Uki1206/muse-desk/releases/tag/v${info.version}`,
+        releaseUrl: `https://github.com/hzample1/muse-desk/releases/tag/v${info.version}`,
         checkedAt: Date.now(),
         errorMessage: undefined,
       });
@@ -119,7 +119,7 @@ export class UpdateService {
         status: 'up-to-date',
         latestVersion: info.version,
         releaseNotes: formatReleaseNotes(info.releaseNotes) ?? this.state.releaseNotes,
-        releaseUrl: `https://github.com/Uki1206/muse-desk/releases/tag/v${info.version}`,
+        releaseUrl: `https://github.com/hzample1/muse-desk/releases/tag/v${info.version}`,
         checkedAt: Date.now(),
         errorMessage: undefined,
       });
