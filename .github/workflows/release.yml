@@ -1,4 +1,4 @@
-name: Release Windows & macOS
+name: Release Windows
 
 on:
   push:
@@ -45,44 +45,9 @@ jobs:
             release/latest.yml
             release/*.blockmap
 
-  build-macos:
-    name: Build macOS (Apple Silicon & Intel)
-    runs-on: macos-latest
-
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: 22
-
-      - name: Install dependencies
-        run: npm install
-
-      - name: Typecheck
-        run: npm run typecheck
-
-      - name: Build renderer and Electron main
-        run: npm run build
-
-      - name: Package macOS installers
-        env:
-          CSC_IDENTITY_AUTO_DISCOVERY: false
-        run: npx electron-builder --mac --arm64 --x64 --publish never
-
-      - name: Upload macOS artifacts
-        uses: actions/upload-artifact@v4
-        with:
-          name: musedesk-macos
-          path: |
-            release/MuseDesk-*-mac-*.dmg
-            release/MuseDesk-*-mac-*.zip
-
   publish-release:
     name: Publish GitHub Release
-    needs: [build-windows, build-macos]
+    needs: [build-windows]
     if: startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-latest
 
